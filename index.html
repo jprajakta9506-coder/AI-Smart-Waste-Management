@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Waste Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>♻️ Smart Waste Management</h1>
+    <p>AI-Powered Waste Identification System</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#identify">Identify Waste</a>
+    <a href="#tips">Recycling Tips</a>
+</nav>
+
+<section id="home" class="hero">
+    <h2>Keep Our Environment Clean!</h2>
+    <p>Use Artificial Intelligence to identify waste
+       and learn how to recycle it.</p>
+    <a href="#identify" class="btn">Get Started</a>
+</section>
+
+<section id="about">
+    <h2>About Our Project</h2>
+    <p>
+      This project uses Artificial Intelligence to help
+      people identify different types of waste.
+      It promotes waste segregation, recycling and
+      environmental awareness.
+    </p>
+</section>
+
+<section id="identify">
+    <h2>Identify Your Waste</h2>
+    <p>Upload an image of your waste.</p>
+
+    <input type="file" id="wasteImage" accept="image/*">
+
+    <div>
+        <img id="preview" alt="Waste image preview">
+    </div>
+
+    <button onclick="identifyWaste()">Identify Waste</button>
+
+    <div id="result"></div>
+</section>
+
+<section id="tips">
+    <h2>Recycling Tips</h2>
+    <div class="tips">
+        <p>🥬 Organic Waste – Use for compost.</p>
+        <p>🥤 Plastic – Send for suitable recycling.</p>
+        <p>📄 Paper – Reuse or recycle clean paper.</p>
+        <p>🍾 Glass – Separate and recycle safely.</p>
+        <p>🥫 Metal – Collect for metal recycling.</p>
+    </div>
+</section>
+
+<footer>
+    <p>AI-Based Smart Waste Management System</p>
+    <p>SDG 11 – Sustainable Cities and Communities</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
