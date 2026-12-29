@@ -1,0 +1,49 @@
+const wasteImage = document.getElementById("wasteImage");
+const preview = document.getElementById("preview");
+const result = document.getElementById("result");
+
+wasteImage.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+        result.innerHTML = "";
+    }
+});
+
+function identifyWaste() {
+    const file = wasteImage.files[0];
+
+    if (!file) {
+        result.innerHTML = "Please upload a waste image first.";
+        return;
+    }
+
+    const filename = file.name.toLowerCase();
+
+    let category = "General Waste";
+    let suggestion = "Separate this waste according to local disposal rules.";
+
+    if (filename.includes("plastic")) {
+        category = "Plastic Waste";
+        suggestion = "Separate clean plastic and send it for recycling.";
+    } else if (filename.includes("paper")) {
+        category = "Paper Waste";
+        suggestion = "Reuse or recycle clean and dry paper.";
+    } else if (filename.includes("food") ||
+               filename.includes("organic")) {
+        category = "Organic Waste";
+        suggestion = "Use suitable food waste for composting.";
+    } else if (filename.includes("glass")) {
+        category = "Glass Waste";
+        suggestion = "Keep glass separate and recycle safely.";
+    } else if (filename.includes("metal")) {
+        category = "Metal Waste";
+        suggestion = "Collect metal separately for recycling.";
+    }
+
+    result.innerHTML =
+        "<h3>Waste Category: " + category + "</h3>" +
+        "<p>Suggestion: " + suggestion + "</p>";
+}
